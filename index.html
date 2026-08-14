@@ -1,355 +1,905 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Portafolio profesional de Juan Pablo Velozo - Ingeniero en Informática">
 
     <title>Juan Pablo Velozo | Ingeniero en Informática</title>
 
-    <meta name="description"
-          content="Portafolio profesional de Juan Pablo Velozo, Ingeniero en Informática especializado en desarrollo backend, desarrollo web y soporte técnico.">
 
     <style>
 
         * {
-            box-sizing: border-box;
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
+
 
         html {
             scroll-behavior: smooth;
         }
 
+
         body {
-            font-family: Arial, Helvetica, sans-serif;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
             background: #0d1117;
+
             color: #c9d1d9;
-            line-height: 1.7;
+
+            line-height: 1.6;
         }
+
 
         a {
             text-decoration: none;
         }
 
-        header {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 40px 20px;
-            background:
-                radial-gradient(circle at top, #1f2937 0%, #0d1117 55%);
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            background: rgba(13, 17, 23, 0.95);
+
+            border-bottom:
+                1px solid #30363d;
+
+            backdrop-filter: blur(10px);
         }
 
-        .hero {
-            max-width: 900px;
-        }
 
-        .hero .hello {
-            color: #58a6ff;
-            font-size: 18px;
-            margin-bottom: 15px;
-        }
+        .nav-container {
 
-        .hero h1 {
-            color: #ffffff;
-            font-size: clamp(40px, 7vw, 72px);
-            margin-bottom: 10px;
-        }
-
-        .hero h2 {
-            color: #58a6ff;
-            font-size: clamp(22px, 4vw, 34px);
-            font-weight: normal;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            max-width: 700px;
-            margin: 0 auto 30px;
-            font-size: 18px;
-            color: #8b949e;
-        }
-
-        .buttons {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        .button {
-            padding: 12px 24px;
-            border-radius: 8px;
-            border: 1px solid #30363d;
-            color: white;
-            background: #161b22;
-            transition: 0.3s;
-        }
-
-        .button:hover {
-            transform: translateY(-3px);
-            border-color: #58a6ff;
-            color: #58a6ff;
-        }
-
-        .button.primary {
-            background: #238636;
-            border-color: #238636;
-        }
-
-        .button.primary:hover {
-            color: white;
-            background: #2ea043;
-        }
-
-        .container {
             width: 90%;
+
             max-width: 1100px;
+
             margin: auto;
+
+            height: 60px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
         }
 
-        section {
-            padding: 80px 0;
-        }
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 45px;
-        }
+        .logo {
 
-        .section-title h2 {
             color: #ffffff;
-            font-size: 34px;
-            margin-bottom: 10px;
-        }
 
-        .section-title p {
-            color: #8b949e;
-        }
+            font-size: 18px;
 
-        .about {
-            max-width: 850px;
-            margin: auto;
-            background: #161b22;
-            padding: 35px;
-            border-radius: 12px;
-            border: 1px solid #30363d;
-        }
-
-        .about p {
-            margin-bottom: 18px;
-        }
-
-        .timeline {
-            max-width: 850px;
-            margin: auto;
-        }
-
-        .experience {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 12px;
-            padding: 28px;
-            margin-bottom: 20px;
-            transition: 0.3s;
-        }
-
-        .experience:hover {
-            transform: translateY(-4px);
-            border-color: #58a6ff;
-        }
-
-        .experience h3 {
-            color: #ffffff;
-            margin-bottom: 5px;
-        }
-
-        .experience .company {
-            color: #58a6ff;
             font-weight: bold;
         }
 
-        .experience .date {
+
+        .logo span {
+            color: #58a6ff;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 20px;
+
+            list-style: none;
+        }
+
+
+        .nav-links a {
+
             color: #8b949e;
-            font-size: 14px;
-            margin-bottom: 15px;
-        }
 
-        .experience ul {
-            padding-left: 20px;
-        }
+            font-size: 13px;
 
-        .tech-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 18px;
-        }
-
-        .tech-card {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 12px;
-            padding: 25px;
-            text-align: center;
             transition: 0.3s;
         }
 
-        .tech-card:hover {
-            transform: translateY(-5px);
-            border-color: #58a6ff;
+
+        .nav-links a:hover {
+
+            color: #58a6ff;
         }
 
-        .tech-card .icon {
-            font-size: 35px;
-            margin-bottom: 10px;
+
+        /* =========================
+           HERO
+        ========================= */
+
+        header {
+
+            min-height: 70vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 40px 20px;
+
+            background:
+                radial-gradient(
+                    circle at top,
+                    #1f2937 0%,
+                    #0d1117 55%
+                );
         }
 
-        .tech-card h3 {
-            color: #ffffff;
+
+        .hero {
+
+            max-width: 800px;
+        }
+
+
+        .hello {
+
+            color: #58a6ff;
+
+            font-size: 16px;
+
             margin-bottom: 8px;
         }
 
-        .tech-card p {
-            color: #8b949e;
-            font-size: 14px;
-        }
 
-        .projects {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-        }
+        .hero h1 {
 
-        .project {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 12px;
-            padding: 28px;
-            transition: 0.3s;
-        }
-
-        .project:hover {
-            transform: translateY(-5px);
-            border-color: #58a6ff;
-        }
-
-        .project h3 {
             color: #ffffff;
-            margin-bottom: 12px;
+
+            font-size:
+                clamp(36px, 5vw, 50px);
+
+            margin-bottom: 5px;
         }
 
-        .project p {
-            color: #8b949e;
-            margin-bottom: 18px;
-        }
 
-        .tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 20px;
-        }
+        .hero h2 {
 
-        .tag {
-            background: #21262d;
             color: #58a6ff;
-            padding: 4px 9px;
-            border-radius: 5px;
-            font-size: 12px;
+
+            font-size:
+                clamp(20px, 3vw, 27px);
+
+            font-weight: normal;
+
+            margin-bottom: 15px;
         }
 
-        .project-link {
-            color: #58a6ff;
-            font-weight: bold;
-        }
 
-        .project-link:hover {
-            text-decoration: underline;
-        }
+        .hero p {
 
-        .education {
-            max-width: 850px;
+            max-width: 650px;
+
             margin: auto;
-            background: #161b22;
-            padding: 30px;
-            border-radius: 12px;
-            border: 1px solid #30363d;
-        }
 
-        .education h3 {
-            color: #ffffff;
-        }
+            margin-bottom: 22px;
 
-        .education .institution {
-            color: #58a6ff;
-            margin: 5px 0;
-        }
+            color: #8b949e;
 
-        .certifications {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 15px;
-        }
-
-        .certificate {
-            background: #161b22;
-            border: 1px solid #30363d;
-            border-radius: 10px;
-            padding: 20px;
-        }
-
-        .certificate h3 {
-            color: #ffffff;
             font-size: 16px;
         }
 
-        .contact {
-            text-align: center;
-            background: #161b22;
-            border-radius: 12px;
-            border: 1px solid #30363d;
-            padding: 50px 25px;
+
+        .buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
         }
+
+
+        .button {
+
+            padding: 9px 18px;
+
+            border-radius: 7px;
+
+            border:
+                1px solid #30363d;
+
+            color: #ffffff;
+
+            background: #161b22;
+
+            font-size: 14px;
+
+            transition: 0.3s;
+        }
+
+
+        .button:hover {
+
+            transform:
+                translateY(-2px);
+
+            border-color: #58a6ff;
+
+            color: #58a6ff;
+        }
+
+
+        .button.primary {
+
+            background: #238636;
+
+            border-color: #238636;
+        }
+
+
+        .button.primary:hover {
+
+            background: #2ea043;
+
+            color: white;
+        }
+
+
+        /* =========================
+           GENERAL
+        ========================= */
+
+        .container {
+
+            width: 90%;
+
+            max-width: 1050px;
+
+            margin: auto;
+        }
+
+
+        section {
+
+            padding: 50px 0;
+        }
+
+
+        .section-title {
+
+            text-align: center;
+
+            margin-bottom: 30px;
+        }
+
+
+        .section-title h2 {
+
+            color: #ffffff;
+
+            font-size: 28px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .section-title p {
+
+            color: #8b949e;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           SOBRE MI
+        ========================= */
+
+        .about {
+
+            max-width: 850px;
+
+            margin: auto;
+
+            padding: 25px;
+
+            background: #161b22;
+
+            border:
+                1px solid #30363d;
+
+            border-radius: 10px;
+        }
+
+
+        .about p {
+
+            font-size: 15px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .about p:last-child {
+
+            margin-bottom: 0;
+        }
+
+
+        /* =========================
+           EXPERIENCIA
+        ========================= */
+
+        .timeline {
+
+            max-width: 850px;
+
+            margin: auto;
+        }
+
+
+        .experience {
+
+            padding: 22px;
+
+            margin-bottom: 15px;
+
+            background: #161b22;
+
+            border:
+                1px solid #30363d;
+
+            border-radius: 10px;
+
+            transition: 0.3s;
+        }
+
+
+        .experience:hover {
+
+            transform:
+                translateY(-3px);
+
+            border-color: #58a6ff;
+        }
+
+
+        .experience h3 {
+
+            color: #ffffff;
+
+            font-size: 19px;
+        }
+
+
+        .company {
+
+            color: #58a6ff;
+
+            font-weight: bold;
+
+            font-size: 15px;
+        }
+
+
+        .date {
+
+            color: #8b949e;
+
+            font-size: 13px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .experience ul {
+
+            padding-left: 20px;
+
+            font-size: 14px;
+        }
+
+
+        .experience li {
+
+            margin-bottom: 4px;
+        }
+
+
+        /* =========================
+           TECNOLOGIAS
+        ========================= */
+
+        .tech-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(150px, 1fr)
+                );
+
+            gap: 12px;
+        }
+
+
+        .tech-card {
+
+            background: #161b22;
+
+            border:
+                1px solid #30363d;
+
+            border-radius: 10px;
+
+            padding: 17px 12px;
+
+            text-align: center;
+
+            transition: 0.3s;
+        }
+
+
+        .tech-card:hover {
+
+            transform:
+                translateY(-3px);
+
+            border-color: #58a6ff;
+        }
+
+
+        .tech-icon {
+
+            font-size: 28px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .tech-card h3 {
+
+            color: #ffffff;
+
+            font-size: 15px;
+
+            margin-bottom: 3px;
+        }
+
+
+        .tech-card p {
+
+            color: #8b949e;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           PROYECTOS
+        ========================= */
+
+        .projects {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(280px, 1fr)
+                );
+
+            gap: 15px;
+        }
+
+
+        .project {
+
+            position: relative;
+
+            background: #161b22;
+
+            border:
+                1px solid #30363d;
+
+            border-radius: 10px;
+
+            padding: 22px;
+
+            transition: 0.3s;
+        }
+
+
+        .project:hover {
+
+            transform:
+                translateY(-4px);
+
+            border-color: #58a6ff;
+        }
+
+
+        .project-number {
+
+            color: #58a6ff;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 5px;
+        }
+
+
+        .project h3 {
+
+            color: #ffffff;
+
+            font-size: 19px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .project p {
+
+            color: #8b949e;
+
+            font-size: 14px;
+
+            margin-bottom: 14px;
+        }
+
+
+        .tags {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 6px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .tag {
+
+            padding:
+                3px 8px;
+
+            background: #21262d;
+
+            color: #58a6ff;
+
+            border-radius: 4px;
+
+            font-size: 11px;
+        }
+
+
+        .project-link {
+
+            color: #58a6ff;
+
+            font-size: 13px;
+
+            font-weight: bold;
+        }
+
+
+        .project-link:hover {
+
+            text-decoration:
+                underline;
+        }
+
+
+        /* =========================
+           FORMACION
+        ========================= */
+
+        .education {
+
+            max-width: 850px;
+
+            margin: auto;
+
+            padding: 25px;
+
+            background: #161b22;
+
+            border:
+                1px solid #30363d;
+
+            border-radius: 10px;
+        }
+
+
+        .education h3 {
+
+            color: #ffffff;
+
+            font-size: 20px;
+        }
+
+
+        .institution {
+
+            color: #58a6ff;
+
+            font-size: 15px;
+
+            margin: 4px 0;
+        }
+
+
+        .education p {
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           CERTIFICACIONES
+        ========================= */
+
+        .certifications {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(230px, 1fr)
+                );
+
+            gap: 12px;
+        }
+
+
+        .certificate {
+
+            padding: 16px;
+
+            background: #161b22;
+
+            border:
+                1px solid #30363d;
+
+            border-radius: 8px;
+
+            transition: 0.3s;
+        }
+
+
+        .certificate:hover {
+
+            border-color: #58a6ff;
+        }
+
+
+        .certificate h3 {
+
+            color: #ffffff;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           CONTACTO
+        ========================= */
+
+        .contact {
+
+            text-align: center;
+
+            padding: 35px 20px;
+
+            background: #161b22;
+
+            border:
+                1px solid #30363d;
+
+            border-radius: 10px;
+        }
+
 
         .contact p {
-            margin-bottom: 25px;
+
             color: #8b949e;
+
+            font-size: 14px;
+
+            margin-bottom: 20px;
         }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
 
         footer {
+
             text-align: center;
-            padding: 30px;
+
+            padding: 25px;
+
+            border-top:
+                1px solid #21262d;
+
             color: #8b949e;
-            border-top: 1px solid #21262d;
+
+            font-size: 13px;
         }
 
-        @media (max-width: 600px) {
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .nav-container {
+
+                justify-content: center;
+            }
+
+
+            .logo {
+
+                display: none;
+            }
+
+
+            .nav-links {
+
+                gap: 13px;
+            }
+
+
+            .nav-links a {
+
+                font-size: 11px;
+            }
+
 
             header {
-                min-height: 90vh;
+
+                min-height: 65vh;
             }
 
+
             section {
-                padding: 55px 0;
+
+                padding: 40px 0;
             }
+
+
+            .container {
+
+                width: 92%;
+            }
+
 
             .about,
             .experience,
             .project,
             .education {
-                padding: 22px;
+
+                padding: 18px;
+            }
+
+
+            .tech-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .hero h1 {
+
+                font-size: 36px;
+            }
+
+
+            .hero h2 {
+
+                font-size: 21px;
             }
 
         }
 
     </style>
+
 </head>
 
+
 <body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav>
+
+    <div class="nav-container">
+
+        <div class="logo">
+            Juan Pablo <span>Velozo</span>
+        </div>
+
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#sobre-mi">
+                    Sobre mí
+                </a>
+            </li>
+
+            <li>
+                <a href="#experiencia">
+                    Experiencia
+                </a>
+            </li>
+
+            <li>
+                <a href="#tecnologias">
+                    Tecnologías
+                </a>
+            </li>
+
+            <li>
+                <a href="#proyectos">
+                    Proyectos
+                </a>
+            </li>
+
+            <li>
+                <a href="#contacto">
+                    Contacto
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
 
 <header>
 
@@ -359,31 +909,52 @@
             👋 Hola, soy
         </div>
 
-        <h1>Juan Pablo Velozo</h1>
 
-        <h2>Ingeniero en Informática</h2>
+        <h1>
+            Juan Pablo Velozo
+        </h1>
+
+
+        <h2>
+            Ingeniero en Informática
+        </h2>
+
 
         <p>
-            Backend / Full Stack Developer con experiencia en desarrollo web,
-            soporte técnico y trabajo en entornos productivos.
+            Backend / Full Stack Developer con experiencia
+            en desarrollo web, soporte técnico y trabajo
+            en entornos productivos.
         </p>
+
 
         <div class="buttons">
 
-            <a class="button primary" href="#proyectos">
+            <a
+                class="button primary"
+                href="#proyectos">
+
                 🚀 Ver proyectos
+
             </a>
 
-            <a class="button"
-               href="https://github.com/JuanPabloVelozo"
-               target="_blank">
+
+            <a
+                class="button"
+                href="https://github.com/JuanPabloVelozo"
+                target="_blank">
+
                 GitHub
+
             </a>
 
-            <a class="button"
-               href="https://www.linkedin.com/in/juan-pablo-andrés-velozo-velozo-06546117/"
-               target="_blank">
+
+            <a
+                class="button"
+                href="https://www.linkedin.com/in/juan-pablo-andr%C3%A9s-velozo-velozo-06546117a/"
+                target="_blank">
+
                 LinkedIn
+
             </a>
 
         </div>
@@ -392,23 +963,38 @@
 
 </header>
 
+
 <main>
 
 <div class="container">
 
+
+<!-- =========================
+     SOBRE MI
+========================= -->
+
 <section id="sobre-mi">
 
     <div class="section-title">
-        <h2>👨‍💻 Sobre mí</h2>
-        <p>Perfil profesional</p>
+
+        <h2>
+            👨‍💻 Sobre mí
+        </h2>
+
+        <p>
+            Perfil profesional
+        </p>
+
     </div>
+
 
     <div class="about">
 
         <p>
-            Soy Ingeniero en Informática titulado, con experiencia en
-            desarrollo web y soporte técnico en entornos productivos.
+            Soy Ingeniero en Informática titulado, con experiencia
+            en desarrollo web y soporte técnico en entornos productivos.
         </p>
+
 
         <p>
             He trabajado en desarrollo y mantención de funcionalidades
@@ -416,12 +1002,14 @@
             bases de datos y resolución de incidencias.
         </p>
 
+
         <p>
             Me interesa continuar desarrollándome profesionalmente como
             desarrollador backend y Full Stack, especialmente utilizando
             Python y tecnologías orientadas a la creación de soluciones
             eficientes y escalables.
         </p>
+
 
         <p>
             Me caracterizo por ser una persona metódica, adaptable y
@@ -433,75 +1021,168 @@
 
 </section>
 
+
+<!-- =========================
+     EXPERIENCIA
+========================= -->
+
 <section id="experiencia">
 
     <div class="section-title">
-        <h2>💼 Experiencia</h2>
-        <p>Experiencia profesional</p>
+
+        <h2>
+            💼 Experiencia
+        </h2>
+
+        <p>
+            Experiencia profesional
+        </p>
+
     </div>
+
 
     <div class="timeline">
 
+
+        <!-- BUPA -->
+
         <div class="experience">
 
-            <h3>Asistente Técnico</h3>
+            <h3>
+                Asistente Técnico
+            </h3>
+
 
             <div class="company">
                 BUPA – Entel
             </div>
 
+
             <div class="date">
                 Remoto | Mayo 2024 – Presente
             </div>
 
+
             <ul>
-                <li>Soporte técnico remoto a usuarios en entornos corporativos.</li>
-                <li>Gestión de usuarios y accesos mediante Azure Active Directory.</li>
-                <li>Soporte básico sobre servicios en Microsoft Azure.</li>
-                <li>Diagnóstico y resolución de incidencias relacionadas con credenciales, permisos y equipos.</li>
-                <li>Uso de plataformas de ticketing y trabajo bajo SLA.</li>
+
+                <li>
+                    Soporte técnico remoto a usuarios
+                    en entornos corporativos.
+                </li>
+
+                <li>
+                    Gestión de usuarios y accesos mediante
+                    Azure Active Directory.
+                </li>
+
+                <li>
+                    Soporte básico sobre servicios
+                    en Microsoft Azure.
+                </li>
+
+                <li>
+                    Diagnóstico y resolución de incidencias
+                    relacionadas con credenciales, permisos
+                    y equipos.
+                </li>
+
+                <li>
+                    Uso de plataformas de ticketing
+                    y trabajo bajo SLA.
+                </li>
+
             </ul>
 
         </div>
 
+
+        <!-- CLINICA -->
+
         <div class="experience">
 
-            <h3>Soporte Técnico</h3>
+            <h3>
+                Soporte Técnico
+            </h3>
+
 
             <div class="company">
                 Clínica Elqui
             </div>
 
+
             <div class="date">
-                La Serena, Chile | Marzo 2023 – Junio 2023
+                La Serena, Chile |
+                Marzo 2023 – Junio 2023
             </div>
 
+
             <ul>
-                <li>Desarrollo y mantención de funcionalidades en sitio web.</li>
-                <li>Trabajo en frontend y backend.</li>
-                <li>Corrección de bugs en interfaz y lógica de negocio.</li>
-                <li>Ajustes en HTML, CSS y backend para mejorar la experiencia de usuario.</li>
-                <li>Resolución de incidencias mediante sistema de tickets.</li>
+
+                <li>
+                    Desarrollo y mantención de funcionalidades
+                    en sitio web.
+                </li>
+
+                <li>
+                    Trabajo en frontend y backend.
+                </li>
+
+                <li>
+                    Corrección de bugs en interfaz y lógica
+                    de negocio.
+                </li>
+
+                <li>
+                    Ajustes en HTML, CSS y backend para mejorar
+                    la experiencia de usuario.
+                </li>
+
+                <li>
+                    Resolución de incidencias mediante
+                    sistema de tickets.
+                </li>
+
             </ul>
 
         </div>
 
+
+        <!-- ELECON -->
+
         <div class="experience">
 
-            <h3>Practicante de Ingeniería en Informática</h3>
+            <h3>
+                Practicante de Ingeniería en Informática
+            </h3>
+
 
             <div class="company">
                 ELECON
             </div>
 
+
             <div class="date">
-                La Serena, Chile | Enero 2023 – Marzo 2023
+                La Serena, Chile |
+                Enero 2023 – Marzo 2023
             </div>
 
+
             <ul>
-                <li>Modificación de código y estilos en sitios web en producción.</li>
-                <li>Aplicación de buenas prácticas de desarrollo.</li>
-                <li>Trabajo bajo plazos y estándares definidos.</li>
+
+                <li>
+                    Modificación de código y estilos
+                    en sitios web en producción.
+                </li>
+
+                <li>
+                    Aplicación de buenas prácticas
+                    de desarrollo.
+                </li>
+
+                <li>
+                    Trabajo bajo plazos y estándares definidos.
+                </li>
+
             </ul>
 
         </div>
@@ -510,249 +1191,725 @@
 
 </section>
 
+
+<!-- =========================
+     TECNOLOGIAS
+========================= -->
+
 <section id="tecnologias">
 
     <div class="section-title">
-        <h2>⚙️ Tecnologías</h2>
-        <p>Herramientas y tecnologías que he utilizado</p>
+
+        <h2>
+            ⚙️ Tecnologías
+        </h2>
+
+        <p>
+            Herramientas y tecnologías
+        </p>
+
     </div>
+
 
     <div class="tech-grid">
 
-        <div class="tech-card">
-            <div class="icon">🐍</div>
-            <h3>Python</h3>
-            <p>Desarrollo backend y aplicaciones</p>
-        </div>
 
         <div class="tech-card">
-            <div class="icon">☕</div>
-            <h3>Java</h3>
-            <p>Programación y desarrollo de aplicaciones</p>
+
+            <div class="tech-icon">
+                🐍
+            </div>
+
+            <h3>
+                Python
+            </h3>
+
+            <p>
+                Backend
+            </p>
+
         </div>
 
-        <div class="tech-card">
-            <div class="icon">🟨</div>
-            <h3>JavaScript</h3>
-            <p>Desarrollo web</p>
-        </div>
 
         <div class="tech-card">
-            <div class="icon">🐘</div>
-            <h3>PHP</h3>
-            <p>Desarrollo web backend</p>
+
+            <div class="tech-icon">
+                ☕
+            </div>
+
+            <h3>
+                Java
+            </h3>
+
+            <p>
+                Programación
+            </p>
+
         </div>
 
-        <div class="tech-card">
-            <div class="icon">⚙️</div>
-            <h3>Django</h3>
-            <p>Framework backend para Python</p>
-        </div>
 
         <div class="tech-card">
-            <div class="icon">🔴</div>
-            <h3>Laravel</h3>
-            <p>Framework backend para PHP</p>
+
+            <div class="tech-icon">
+                🟨
+            </div>
+
+            <h3>
+                JavaScript
+            </h3>
+
+            <p>
+                Desarrollo web
+            </p>
+
         </div>
 
-        <div class="tech-card">
-            <div class="icon">🗄️</div>
-            <h3>PostgreSQL</h3>
-            <p>Base de datos relacional</p>
-        </div>
 
         <div class="tech-card">
-            <div class="icon">🐬</div>
-            <h3>MySQL</h3>
-            <p>Base de datos relacional</p>
+
+            <div class="tech-icon">
+                🐘
+            </div>
+
+            <h3>
+                PHP
+            </h3>
+
+            <p>
+                Backend
+            </p>
+
         </div>
 
-        <div class="tech-card">
-            <div class="icon">🐳</div>
-            <h3>Docker</h3>
-            <p>Contenedores y entornos</p>
-        </div>
 
         <div class="tech-card">
-            <div class="icon">🔧</div>
-            <h3>Git</h3>
-            <p>Control de versiones</p>
+
+            <div class="tech-icon">
+                🅰️
+            </div>
+
+            <h3>
+                Angular
+            </h3>
+
+            <p>
+                Frontend
+            </p>
+
         </div>
 
-        <div class="tech-card">
-            <div class="icon">🐙</div>
-            <h3>GitHub</h3>
-            <p>Repositorios y colaboración</p>
-        </div>
 
         <div class="tech-card">
-            <div class="icon">🐧</div>
-            <h3>Linux</h3>
-            <p>Sistemas y administración</p>
+
+            <div class="tech-icon">
+                ⚛️
+            </div>
+
+            <h3>
+                React
+            </h3>
+
+            <p>
+                Frontend
+            </p>
+
+        </div>
+
+
+        <div class="tech-card">
+
+            <div class="tech-icon">
+                ⚙️
+            </div>
+
+            <h3>
+                Django
+            </h3>
+
+            <p>
+                Backend Python
+            </p>
+
+        </div>
+
+
+        <div class="tech-card">
+
+            <div class="tech-icon">
+                🔴
+            </div>
+
+            <h3>
+                Laravel
+            </h3>
+
+            <p>
+                Backend PHP
+            </p>
+
+        </div>
+
+
+        <div class="tech-card">
+
+            <div class="tech-icon">
+                🗄️
+            </div>
+
+            <h3>
+                PostgreSQL
+            </h3>
+
+            <p>
+                Base de datos
+            </p>
+
+        </div>
+
+
+        <div class="tech-card">
+
+            <div class="tech-icon">
+                🐬
+            </div>
+
+            <h3>
+                MySQL
+            </h3>
+
+            <p>
+                Base de datos
+            </p>
+
+        </div>
+
+
+        <div class="tech-card">
+
+            <div class="tech-icon">
+                🐳
+            </div>
+
+            <h3>
+                Docker
+            </h3>
+
+            <p>
+                Contenedores
+            </p>
+
+        </div>
+
+
+        <div class="tech-card">
+
+            <div class="tech-icon">
+                🔧
+            </div>
+
+            <h3>
+                Git / GitHub
+            </h3>
+
+            <p>
+                Versionado
+            </p>
+
         </div>
 
     </div>
 
 </section>
+
+
+<!-- =========================
+     PROYECTOS
+========================= -->
 
 <section id="proyectos">
 
     <div class="section-title">
-        <h2>🚀 Proyectos</h2>
-        <p>Proyectos y trabajos de desarrollo</p>
+
+        <h2>
+            🚀 Proyectos
+        </h2>
+
+        <p>
+            Proyectos personales y de formación
+        </p>
+
     </div>
+
 
     <div class="projects">
 
+
+        <!-- 01 POKEDEX -->
+
         <div class="project">
 
-            <h3>Proyectos Backend</h3>
-
-            <p>
-                Desarrollo de proyectos pequeños enfocados principalmente
-                en backend, implementación de funcionalidades, lógica de
-                negocio y conexión con bases de datos.
-            </p>
-
-            <div class="tags">
-                <span class="tag">Python</span>
-                <span class="tag">Django</span>
-                <span class="tag">PostgreSQL</span>
-                <span class="tag">API REST</span>
+            <div class="project-number">
+                PROYECTO 01
             </div>
 
-            <a class="project-link"
-               href="https://github.com/JuanPabloVelozo?tab=repositories"
-               target="_blank">
-                Ver repositorios →
+
+            <h3>
+                🔴 Pokédex
+            </h3>
+
+
+            <p>
+                Aplicación desarrollada con Angular que utiliza
+                una API de Pokémon para obtener y mostrar información
+                como nombre, tipo, habilidades y estadísticas.
+            </p>
+
+
+            <div class="tags">
+
+                <span class="tag">
+                    Angular
+                </span>
+
+                <span class="tag">
+                    TypeScript
+                </span>
+
+                <span class="tag">
+                    API
+                </span>
+
+                <span class="tag">
+                    HTML
+                </span>
+
+                <span class="tag">
+                    SCSS
+                </span>
+
+            </div>
+
+
+            <a
+                class="project-link"
+                href="https://github.com/JuanPabloVelozo/Pokedex"
+                target="_blank">
+
+                Ver proyecto en GitHub →
+
             </a>
 
         </div>
 
+
+        <!-- 02 TIENDA BACKEND -->
+
         <div class="project">
 
-            <h3>Desarrollo Web</h3>
-
-            <p>
-                Desarrollo y mantención de funcionalidades para sitios web,
-                incluyendo ajustes frontend, backend, corrección de errores
-                y mejoras de funcionalidad.
-            </p>
-
-            <div class="tags">
-                <span class="tag">HTML</span>
-                <span class="tag">CSS</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">PHP</span>
+            <div class="project-number">
+                PROYECTO 02
             </div>
 
-            <a class="project-link"
-               href="https://github.com/JuanPabloVelozo?tab=repositories"
-               target="_blank">
-                Ver GitHub →
+
+            <h3>
+                🛒 Tienda Backend
+            </h3>
+
+
+            <p>
+                Backend de una aplicación de tienda desarrollado
+                con Django. El proyecto utiliza Docker para trabajar
+                en entornos aislados.
+            </p>
+
+
+            <div class="tags">
+
+                <span class="tag">
+                    Python
+                </span>
+
+                <span class="tag">
+                    Django
+                </span>
+
+                <span class="tag">
+                    Docker
+                </span>
+
+                <span class="tag">
+                    Backend
+                </span>
+
+            </div>
+
+
+            <a
+                class="project-link"
+                href="https://github.com/JuanPabloVelozo/Tienda_backend"
+                target="_blank">
+
+                Ver proyecto en GitHub →
+
             </a>
 
         </div>
 
+
+        <!-- 03 DIGIDLEMON -->
+
         <div class="project">
 
-            <h3>Aplicaciones y Bases de Datos</h3>
-
-            <p>
-                Desarrollo de funcionalidades utilizando diferentes
-                tecnologías de programación y bases de datos relacionales.
-            </p>
-
-            <div class="tags">
-                <span class="tag">Java</span>
-                <span class="tag">Python</span>
-                <span class="tag">MySQL</span>
-                <span class="tag">SQL Server</span>
+            <div class="project-number">
+                PROYECTO 03
             </div>
 
-            <a class="project-link"
-               href="https://github.com/JuanPabloVelozo?tab=repositories"
-               target="_blank">
-                Ver repositorios →
+
+            <h3>
+                🎮 Digidlemon
+            </h3>
+
+
+            <p>
+                Juego estilo Wordle basado en Digimon. El jugador
+                debe descubrir el Digimon secreto utilizando pistas
+                relacionadas con sus atributos.
+            </p>
+
+
+            <div class="tags">
+
+                <span class="tag">
+                    React
+                </span>
+
+                <span class="tag">
+                    JavaScript
+                </span>
+
+                <span class="tag">
+                    Vite
+                </span>
+
+                <span class="tag">
+                    API
+                </span>
+
+            </div>
+
+
+            <a
+                class="project-link"
+                href="https://github.com/JuanPabloVelozo/Digidlemon"
+                target="_blank">
+
+                Ver proyecto en GitHub →
+
             </a>
 
         </div>
+
+
+        <!-- 04 ESTACIONAMIENTO -->
+
+        <div class="project">
+
+            <div class="project-number">
+                PROYECTO 04
+            </div>
+
+
+            <h3>
+                🅿️ Estacionamiento
+            </h3>
+
+
+            <p>
+                Proyecto de parking desarrollado con Django,
+                orientado a implementar un sistema sencillo para
+                la gestión de estacionamientos.
+            </p>
+
+
+            <div class="tags">
+
+                <span class="tag">
+                    Python
+                </span>
+
+                <span class="tag">
+                    Django
+                </span>
+
+                <span class="tag">
+                    Backend
+                </span>
+
+                <span class="tag">
+                    Web
+                </span>
+
+            </div>
+
+
+            <a
+                class="project-link"
+                href="https://github.com/JuanPabloVelozo/Estacionamiento"
+                target="_blank">
+
+                Ver proyecto en GitHub →
+
+            </a>
+
+        </div>
+
+
+        <!-- 05 TIENDA ONLINE -->
+
+        <div class="project">
+
+            <div class="project-number">
+                PROYECTO 05
+            </div>
+
+
+            <h3>
+                🛍️ Tienda Online
+            </h3>
+
+
+            <p>
+                Proyecto de desarrollo web correspondiente a un
+                módulo de formación, orientado a la creación de
+                una tienda online.
+            </p>
+
+
+            <div class="tags">
+
+                <span class="tag">
+                    HTML
+                </span>
+
+                <span class="tag">
+                    CSS
+                </span>
+
+                <span class="tag">
+                    JavaScript
+                </span>
+
+                <span class="tag">
+                    Web
+                </span>
+
+            </div>
+
+
+            <a
+                class="project-link"
+                href="https://github.com/JuanPabloVelozo/tienda-online"
+                target="_blank">
+
+                Ver proyecto en GitHub →
+
+            </a>
+
+        </div>
+
+
+        <!-- 06 ALKE WALLET -->
+
+        <div class="project">
+
+            <div class="project-number">
+                PROYECTO 06
+            </div>
+
+
+            <h3>
+                💳 Alke Wallet
+            </h3>
+
+
+            <p>
+                Proyecto de formación enfocado en el desarrollo
+                de una aplicación de billetera digital y la
+                implementación de sus funcionalidades principales.
+            </p>
+
+
+            <div class="tags">
+
+                <span class="tag">
+                    JavaScript
+                </span>
+
+                <span class="tag">
+                    HTML
+                </span>
+
+                <span class="tag">
+                    CSS
+                </span>
+
+                <span class="tag">
+                    Web
+                </span>
+
+            </div>
+
+
+            <a
+                class="project-link"
+                href="https://github.com/JuanPabloVelozo/alke-wallet-2"
+                target="_blank">
+
+                Ver proyecto en GitHub →
+
+            </a>
+
+        </div>
+
 
     </div>
 
 </section>
 
+
+<!-- =========================
+     FORMACION
+========================= -->
+
 <section id="formacion">
 
     <div class="section-title">
-        <h2>🎓 Formación</h2>
-        <p>Formación académica</p>
+
+        <h2>
+            🎓 Formación
+        </h2>
+
+        <p>
+            Formación académica
+        </p>
+
     </div>
+
 
     <div class="education">
 
-        <h3>Ingeniería en Informática</h3>
+        <h3>
+            Ingeniería en Informática
+        </h3>
+
 
         <div class="institution">
-            Instituto Profesional Santo Tomás – La Serena
+
+            Instituto Profesional Santo Tomás
+            – La Serena
+
         </div>
+
 
         <p>
             2015 – 2021 | Titulado
         </p>
 
+
         <br>
 
+
         <p>
+
             Formación en programación, desarrollo web y móvil,
             metodologías ágiles, bases de datos, redes, seguridad
             informática, sistemas operativos y hardware.
+
         </p>
 
     </div>
 
 </section>
 
+
+<!-- =========================
+     CERTIFICACIONES
+========================= -->
+
 <section id="certificaciones">
 
     <div class="section-title">
-        <h2>📚 Certificaciones</h2>
-        <p>Formación complementaria</p>
+
+        <h2>
+            📚 Certificaciones
+        </h2>
+
+        <p>
+            Formación complementaria
+        </p>
+
     </div>
+
 
     <div class="certifications">
 
-        <div class="certificate">
-            <h3>Hacking Ético y Ciberseguridad</h3>
-        </div>
 
         <div class="certificate">
-            <h3>Ciberseguridad Defensiva – Udemy</h3>
+            <h3>
+                🔐 Hacking Ético y Ciberseguridad
+            </h3>
         </div>
 
-        <div class="certificate">
-            <h3>Ciberseguridad – Google / Coursera</h3>
-        </div>
 
         <div class="certificate">
-            <h3>Análisis de Datos – Google / Coursera</h3>
+            <h3>
+                🛡️ Ciberseguridad Defensiva – Udemy
+            </h3>
         </div>
 
-        <div class="certificate">
-            <h3>CCNA Routing and Switching – Cisco</h3>
-        </div>
 
         <div class="certificate">
-            <h3>IT Essentials – Cisco</h3>
+            <h3>
+                🔐 Ciberseguridad – Google / Coursera
+            </h3>
         </div>
 
+
         <div class="certificate">
-            <h3>SQL Server – Certificado técnico</h3>
+            <h3>
+                📊 Análisis de Datos – Google / Coursera
+            </h3>
+        </div>
+
+
+        <div class="certificate">
+            <h3>
+                🌐 CCNA Routing and Switching – Cisco
+            </h3>
+        </div>
+
+
+        <div class="certificate">
+            <h3>
+                💻 IT Essentials – Cisco
+            </h3>
+        </div>
+
+
+        <div class="certificate">
+            <h3>
+                🗄️ SQL Server – Certificado técnico
+            </h3>
         </div>
 
     </div>
 
 </section>
+
+
+<!-- =========================
+     CONTACTO
+========================= -->
 
 <section id="contacto">
 
@@ -760,32 +1917,51 @@
 
         <div class="section-title">
 
-            <h2>📫 ¿Hablamos?</h2>
+            <h2>
+                📫 ¿Hablamos?
+            </h2>
+
 
             <p>
-                Estoy interesado en nuevas oportunidades profesionales
-                relacionadas con desarrollo backend y Full Stack.
+
+                Estoy interesado en nuevas oportunidades
+                profesionales relacionadas con desarrollo
+                backend y Full Stack.
+
             </p>
 
         </div>
 
+
         <div class="buttons">
 
-            <a class="button primary"
-               href="mailto:jpvelozo219@gmail.com">
+
+            <a
+                class="button primary"
+                href="mailto:jpvelozo219@gmail.com">
+
                 📧 Enviar correo
+
             </a>
 
-            <a class="button"
-               href="https://www.linkedin.com/in/juan-pablo-andrés-velozo-velozo-06546117/"
-               target="_blank">
+
+            <a
+                class="button"
+                href="https://www.linkedin.com/in/juan-pablo-andr%C3%A9s-velozo-velozo-06546117a/"
+                target="_blank">
+
                 LinkedIn
+
             </a>
 
-            <a class="button"
-               href="https://github.com/JuanPabloVelozo"
-               target="_blank">
+
+            <a
+                class="button"
+                href="https://github.com/JuanPabloVelozo"
+                target="_blank">
+
                 GitHub
+
             </a>
 
         </div>
@@ -794,9 +1970,15 @@
 
 </section>
 
+
 </div>
 
 </main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
 
 <footer>
 
@@ -804,11 +1986,18 @@
         © 2026 Juan Pablo Andrés Velozo Velozo
     </p>
 
+
     <p>
-        Ingeniero en Informática | Backend / Full Stack Developer
+        Ingeniero en Informática |
+        Backend / Full Stack Developer
     </p>
 
 </footer>
+
+
+</body>
+
+</html>
 
 </body>
 </html>
